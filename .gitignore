@@ -1,0 +1,12 @@
+.DS_Store
+.build/
+.swiftpm/
+dist/
+
+.idea/
+.vscode/
+*.xcuserstate
+xcuserdata/
+
+LoadTestResults/
+*.log

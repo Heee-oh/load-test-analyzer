@@ -1,0 +1,47 @@
+{
+  "description": "A scrape timeline with one transport failure between successful samples.",
+  "runID": "fixture-missing-scrapes",
+  "stepID": "001_10rps",
+  "targetRPS": 10,
+  "samples": [
+    {
+      "localTimestamp": "2026-01-01T00:00:00Z",
+      "monotonicElapsedTime": 0.0,
+      "phase": "baseline",
+      "httpStatus": 200,
+      "parseStatus": "success",
+      "metricValuesAvailable": true
+    },
+    {
+      "localTimestamp": "2026-01-01T00:00:02Z",
+      "monotonicElapsedTime": 2.0,
+      "phase": "load",
+      "httpStatus": null,
+      "parseStatus": "transportError",
+      "metricValuesAvailable": false,
+      "error": "The request timed out before a scrape response was received."
+    },
+    {
+      "localTimestamp": "2026-01-01T00:00:04Z",
+      "monotonicElapsedTime": 4.0,
+      "phase": "load",
+      "httpStatus": 200,
+      "parseStatus": "success",
+      "metricValuesAvailable": true
+    },
+    {
+      "localTimestamp": "2026-01-01T00:00:06Z",
+      "monotonicElapsedTime": 6.0,
+      "phase": "cooldown",
+      "httpStatus": 200,
+      "parseStatus": "success",
+      "metricValuesAvailable": true
+    }
+  ],
+  "expected": {
+    "scrapeCount": 4,
+    "scrapeFailureCount": 1,
+    "missingElapsedSeconds": [2.0],
+    "scrapeFailureRatePercent": 25.0
+  }
+}

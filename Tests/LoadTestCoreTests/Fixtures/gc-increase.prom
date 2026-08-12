@@ -1,0 +1,34 @@
+# HELP process_cpu_usage The recent CPU usage for the JVM process.
+# TYPE process_cpu_usage gauge
+process_cpu_usage 0.58
+# HELP system_cpu_usage The recent CPU usage for the whole system.
+# TYPE system_cpu_usage gauge
+system_cpu_usage 0.62
+# HELP jvm_memory_used_bytes The amount of used memory.
+# TYPE jvm_memory_used_bytes gauge
+jvm_memory_used_bytes{area="heap",id="G1 Eden Space"} 805306368
+jvm_memory_used_bytes{area="heap",id="G1 Old Gen"} 1610612736
+# HELP jvm_memory_max_bytes The maximum amount of memory.
+# TYPE jvm_memory_max_bytes gauge
+jvm_memory_max_bytes{area="heap",id="G1 Eden Space"} 1073741824
+jvm_memory_max_bytes{area="heap",id="G1 Old Gen"} 1073741824
+# HELP jvm_gc_pause_seconds The time spent in GC pauses.
+# TYPE jvm_gc_pause_seconds histogram
+jvm_gc_pause_seconds_bucket{action="end of major GC",cause="G1 Evacuation Pause",le="0.01"} 2
+jvm_gc_pause_seconds_bucket{action="end of major GC",cause="G1 Evacuation Pause",le="0.1"} 15
+jvm_gc_pause_seconds_bucket{action="end of major GC",cause="G1 Evacuation Pause",le="0.5"} 28
+jvm_gc_pause_seconds_bucket{action="end of major GC",cause="G1 Evacuation Pause",le="+Inf"} 30
+jvm_gc_pause_seconds_count{action="end of major GC",cause="G1 Evacuation Pause"} 30
+jvm_gc_pause_seconds_sum{action="end of major GC",cause="G1 Evacuation Pause"} 12.6
+jvm_gc_pause_seconds_max{action="end of major GC",cause="G1 Evacuation Pause"} 0.9
+# HELP jvm_gc_memory_allocated_bytes_total The amount of memory allocated since the last JVM start.
+# TYPE jvm_gc_memory_allocated_bytes_total counter
+jvm_gc_memory_allocated_bytes_total 9876543210
+# HELP jvm_gc_memory_promoted_bytes_total The amount of memory promoted to the old generation.
+# TYPE jvm_gc_memory_promoted_bytes_total counter
+jvm_gc_memory_promoted_bytes_total 4294967296
+# HELP http_server_requests_seconds The duration of HTTP server requests.
+# TYPE http_server_requests_seconds summary
+http_server_requests_seconds_count{exception="None",method="GET",outcome="SUCCESS",status="200",uri="/api/items"} 600
+http_server_requests_seconds_sum{exception="None",method="GET",outcome="SUCCESS",status="200",uri="/api/items"} 180.0
+http_server_requests_seconds_max{exception="None",method="GET",outcome="SUCCESS",status="200",uri="/api/items"} 3.2

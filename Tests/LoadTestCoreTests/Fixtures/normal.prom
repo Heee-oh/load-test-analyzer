@@ -1,0 +1,116 @@
+# HELP process_cpu_usage The recent CPU usage for the JVM process.
+# TYPE process_cpu_usage gauge
+process_cpu_usage 4.2e-1
+# HELP system_cpu_usage The recent CPU usage for the whole system.
+# TYPE system_cpu_usage gauge
+system_cpu_usage 0.55
+# HELP system_cpu_count The number of processors available to the JVM.
+# TYPE system_cpu_count gauge
+system_cpu_count 8
+# HELP process_uptime_seconds The uptime of the JVM process.
+# TYPE process_uptime_seconds gauge
+process_uptime_seconds 1234.5
+
+# HELP jvm_memory_used_bytes The amount of used memory.
+# TYPE jvm_memory_used_bytes gauge
+jvm_memory_used_bytes{area="heap",id="G1 Eden Space"} 104857600
+jvm_memory_used_bytes{area="heap",id="G1 Old Gen"} 52428800
+jvm_memory_used_bytes{area="nonheap",id="Metaspace"} 12582912
+# HELP jvm_memory_committed_bytes The amount of committed memory.
+# TYPE jvm_memory_committed_bytes gauge
+jvm_memory_committed_bytes{area="heap",id="G1 Eden Space"} 268435456
+jvm_memory_committed_bytes{area="heap",id="G1 Old Gen"} 536870912
+jvm_memory_committed_bytes{area="nonheap",id="Metaspace"} 16777216
+# HELP jvm_memory_max_bytes The maximum amount of memory.
+# TYPE jvm_memory_max_bytes gauge
+jvm_memory_max_bytes{area="heap",id="G1 Eden Space"} 536870912
+jvm_memory_max_bytes{area="heap",id="G1 Old Gen"} 1073741824
+jvm_memory_max_bytes{area="nonheap",id="Metaspace"} -1
+
+# HELP jvm_gc_pause_seconds The time spent in GC pauses.
+# TYPE jvm_gc_pause_seconds histogram
+jvm_gc_pause_seconds_bucket{action="end of minor GC",cause="G1 Evacuation Pause",le="0.01"} 3
+jvm_gc_pause_seconds_bucket{action="end of minor GC",cause="G1 Evacuation Pause",le="0.1"} 9
+jvm_gc_pause_seconds_bucket{action="end of minor GC",cause="G1 Evacuation Pause",le="1.0"} 10
+jvm_gc_pause_seconds_bucket{action="end of minor GC",cause="G1 Evacuation Pause",le="+Inf"} 10
+jvm_gc_pause_seconds_count{action="end of minor GC",cause="G1 Evacuation Pause"} 10
+jvm_gc_pause_seconds_sum{action="end of minor GC",cause="G1 Evacuation Pause"} 0.42
+jvm_gc_pause_seconds_max{action="end of minor GC",cause="G1 Evacuation Pause"} 0.12
+# HELP jvm_gc_memory_allocated_bytes_total The amount of memory allocated since the last JVM start.
+# TYPE jvm_gc_memory_allocated_bytes_total counter
+jvm_gc_memory_allocated_bytes_total 2147483648
+# HELP jvm_gc_memory_promoted_bytes_total The amount of memory promoted to the old generation.
+# TYPE jvm_gc_memory_promoted_bytes_total counter
+jvm_gc_memory_promoted_bytes_total 268435456
+
+# HELP jvm_threads_live_threads The current number of live threads.
+# TYPE jvm_threads_live_threads gauge
+jvm_threads_live_threads 42
+# HELP jvm_threads_peak_threads The peak live thread count.
+# TYPE jvm_threads_peak_threads gauge
+jvm_threads_peak_threads 51
+# HELP jvm_threads_daemon_threads The current number of daemon threads.
+# TYPE jvm_threads_daemon_threads gauge
+jvm_threads_daemon_threads 18
+# HELP jvm_threads_started_threads_total The total number of started threads.
+# TYPE jvm_threads_started_threads_total counter
+jvm_threads_started_threads_total 132
+# HELP jvm_threads_virtual_threads The current number of virtual threads.
+# TYPE jvm_threads_virtual_threads gauge
+jvm_threads_virtual_threads 0
+
+# HELP tomcat_threads_current_threads The current number of threads in the Tomcat thread pool.
+# TYPE tomcat_threads_current_threads gauge
+tomcat_threads_current_threads 24
+# HELP tomcat_threads_busy_threads The number of busy threads in the Tomcat thread pool.
+# TYPE tomcat_threads_busy_threads gauge
+tomcat_threads_busy_threads 12
+# HELP tomcat_threads_config_max_threads The configured maximum number of Tomcat threads.
+# TYPE tomcat_threads_config_max_threads gauge
+tomcat_threads_config_max_threads 200
+
+# HELP hikaricp_connections_active Active connections.
+# TYPE hikaricp_connections_active gauge
+hikaricp_connections_active{pool="HikariPool-1"} 4
+# HELP hikaricp_connections_idle Idle connections.
+# TYPE hikaricp_connections_idle gauge
+hikaricp_connections_idle{pool="HikariPool-1"} 6
+# HELP hikaricp_connections_max Maximum number of connections.
+# TYPE hikaricp_connections_max gauge
+hikaricp_connections_max{pool="HikariPool-1"} 10
+# HELP hikaricp_connections_min Minimum number of connections.
+# TYPE hikaricp_connections_min gauge
+hikaricp_connections_min{pool="HikariPool-1"} 2
+# HELP hikaricp_connections_pending Pending threads.
+# TYPE hikaricp_connections_pending gauge
+hikaricp_connections_pending{pool="HikariPool-1"} 0
+# HELP hikaricp_connections_timeout_total Connection timeout count.
+# TYPE hikaricp_connections_timeout_total counter
+hikaricp_connections_timeout_total{pool="HikariPool-1"} 1
+# HELP hikaricp_connections_acquire_seconds Connection acquire time.
+# TYPE hikaricp_connections_acquire_seconds summary
+hikaricp_connections_acquire_seconds_count{pool="HikariPool-1"} 100
+hikaricp_connections_acquire_seconds_sum{pool="HikariPool-1"} 1.2
+hikaricp_connections_acquire_seconds_max{pool="HikariPool-1"} 0.08
+# HELP hikaricp_connections_usage_seconds Connection usage time.
+# TYPE hikaricp_connections_usage_seconds summary
+hikaricp_connections_usage_seconds_count{pool="HikariPool-1"} 100
+hikaricp_connections_usage_seconds_sum{pool="HikariPool-1"} 8.5
+hikaricp_connections_usage_seconds_max{pool="HikariPool-1"} 0.25
+# HELP hikaricp_connections_creation_seconds Connection creation time.
+# TYPE hikaricp_connections_creation_seconds summary
+hikaricp_connections_creation_seconds_count{pool="HikariPool-1"} 10
+hikaricp_connections_creation_seconds_sum{pool="HikariPool-1"} 0.5
+hikaricp_connections_creation_seconds_max{pool="HikariPool-1"} 0.12
+
+# HELP http_server_requests_seconds The duration of HTTP server requests.
+# TYPE http_server_requests_seconds histogram
+http_server_requests_seconds_bucket{exception="None",method="GET",outcome="SUCCESS",status="200",uri="/api/items",le="0.1"} 80
+http_server_requests_seconds_bucket{exception="None",method="GET",outcome="SUCCESS",status="200",uri="/api/items",le="0.5"} 98
+http_server_requests_seconds_bucket{exception="None",method="GET",outcome="SUCCESS",status="200",uri="/api/items",le="+Inf"} 100
+http_server_requests_seconds_count{exception="None",method="GET",outcome="SUCCESS",status="200",uri="/api/items"} 100
+http_server_requests_seconds_sum{exception="None",method="GET",outcome="SUCCESS",status="200",uri="/api/items"} 12.5
+http_server_requests_seconds_max{exception="None",method="GET",outcome="SUCCESS",status="200",uri="/api/items"} 0.9
+http_server_requests_seconds_count{exception="None",method="GET",outcome="SERVER_ERROR",status="500",uri="/api/items"} 2
+http_server_requests_seconds_sum{exception="None",method="GET",outcome="SERVER_ERROR",status="500",uri="/api/items"} 0.4
+http_server_requests_seconds_max{exception="None",method="GET",outcome="SERVER_ERROR",status="500",uri="/api/items"} 0.3

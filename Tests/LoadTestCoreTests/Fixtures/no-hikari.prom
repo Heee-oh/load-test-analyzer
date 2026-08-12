@@ -1,0 +1,29 @@
+# HELP process_cpu_usage The recent CPU usage for the JVM process.
+# TYPE process_cpu_usage gauge
+process_cpu_usage 0.27
+# HELP system_cpu_usage The recent CPU usage for the whole system.
+# TYPE system_cpu_usage gauge
+system_cpu_usage 0.39
+# HELP jvm_memory_used_bytes The amount of used memory.
+# TYPE jvm_memory_used_bytes gauge
+jvm_memory_used_bytes{area="heap",id="G1 Old Gen"} 201326592
+# HELP jvm_memory_max_bytes The maximum amount of memory.
+# TYPE jvm_memory_max_bytes gauge
+jvm_memory_max_bytes{area="heap",id="G1 Old Gen"} 1073741824
+# HELP jvm_threads_live_threads The current number of live threads.
+# TYPE jvm_threads_live_threads gauge
+jvm_threads_live_threads 18
+# HELP tomcat_threads_current_threads The current number of threads in the Tomcat thread pool.
+# TYPE tomcat_threads_current_threads gauge
+tomcat_threads_current_threads 16
+# HELP tomcat_threads_busy_threads The number of busy threads in the Tomcat thread pool.
+# TYPE tomcat_threads_busy_threads gauge
+tomcat_threads_busy_threads 5
+# HELP tomcat_threads_config_max_threads The configured maximum number of Tomcat threads.
+# TYPE tomcat_threads_config_max_threads gauge
+tomcat_threads_config_max_threads 200
+# HELP http_server_requests_seconds The duration of HTTP server requests.
+# TYPE http_server_requests_seconds summary
+http_server_requests_seconds_count{exception="None",method="GET",outcome="SUCCESS",status="200",uri="/api/items"} 70
+http_server_requests_seconds_sum{exception="None",method="GET",outcome="SUCCESS",status="200",uri="/api/items"} 4.2
+http_server_requests_seconds_max{exception="None",method="GET",outcome="SUCCESS",status="200",uri="/api/items"} 0.3

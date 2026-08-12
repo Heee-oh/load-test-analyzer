@@ -1,0 +1,20 @@
+# HELP http_server_requests_seconds The duration of HTTP server requests.
+# TYPE http_server_requests_seconds histogram
+http_server_requests_seconds_bucket{exception="None",method="GET",outcome="SUCCESS",status="200",uri="/api/items",le="0.1"} 70
+http_server_requests_seconds_bucket{exception="None",method="GET",outcome="SUCCESS",status="200",uri="/api/items",le="0.5"} 95
+http_server_requests_seconds_bucket{exception="None",method="GET",outcome="SUCCESS",status="200",uri="/api/items",le="+Inf"} 100
+http_server_requests_seconds_count{exception="None",method="GET",outcome="SUCCESS",status="200",uri="/api/items"} 100
+http_server_requests_seconds_sum{exception="None",method="GET",outcome="SUCCESS",status="200",uri="/api/items"} 10.0
+http_server_requests_seconds_max{exception="None",method="GET",outcome="SUCCESS",status="200",uri="/api/items"} 0.8
+http_server_requests_seconds_bucket{exception="None",method="POST",outcome="SERVER_ERROR",status="500",uri="/api/items",le="0.1"} 1
+http_server_requests_seconds_bucket{exception="None",method="POST",outcome="SERVER_ERROR",status="500",uri="/api/items",le="1.0"} 4
+http_server_requests_seconds_bucket{exception="None",method="POST",outcome="SERVER_ERROR",status="500",uri="/api/items",le="+Inf"} 5
+http_server_requests_seconds_count{exception="None",method="POST",outcome="SERVER_ERROR",status="500",uri="/api/items"} 5
+http_server_requests_seconds_sum{exception="None",method="POST",outcome="SERVER_ERROR",status="500",uri="/api/items"} 2.0
+http_server_requests_seconds_max{exception="None",method="POST",outcome="SERVER_ERROR",status="500",uri="/api/items"} 0.9
+http_server_requests_seconds_count{exception="None",method="GET",outcome="SUCCESS",status="200",uri="/api/accounts"} 50
+http_server_requests_seconds_sum{exception="None",method="GET",outcome="SUCCESS",status="200",uri="/api/accounts"} 3.0
+http_server_requests_seconds_max{exception="None",method="GET",outcome="SUCCESS",status="200",uri="/api/accounts"} 0.2 1700000000000
+http_server_requests_seconds_count{exception="IllegalArgumentException",method="GET",outcome="CLIENT_ERROR",status="400",uri="/api/accounts"} 3
+http_server_requests_seconds_sum{exception="IllegalArgumentException",method="GET",outcome="CLIENT_ERROR",status="400",uri="/api/accounts"} 0.12
+http_server_requests_seconds_max{exception="IllegalArgumentException",method="GET",outcome="CLIENT_ERROR",status="400",uri="/api/accounts"} 0.08
